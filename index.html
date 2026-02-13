@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Снежана 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    position: relative;
+    height: 60px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 15px;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: #ff2e74;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255,46,116,0.4);
+}
+
+#yes:active {
+    transform: scale(0.95);
+}
+
+#no {
+    background: #e0e0e0;
+    position: absolute;
+}
+
+img {
+    max-width: 90%;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity:1;}
+    100% {transform: translateY(-100vh); opacity:0;}
+}
+
+.fade-in {
+    animation: fade 1.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fade {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">Снежана, будешь моей валентинкой? 💖</h1>
+
+    <div class="buttons">
+        <button id="yes">Да 💞</button>
+        <button id="no">Нет</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<!-- Музыка: положи файл andro.mp3 рядом с этим HTML -->
+<audio id="music" src="Andro.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+document.getElementById("yes").addEventListener("click", function() {
+    document.getElementById("question").style.display = "none";
+    document.querySelector(".buttons").style.display = "none";
+
+    const result = document.getElementById("result");
+    result.innerHTML = `
+        <div class="fade-in">
+            <h2>💞 Теперь ты моя валентинка 💞</h2>
+            <img src="snezh.jpeg" alt="Объятия">
+            <p style="font-size:18px;margin-top:15px;">Я обещаю делать тебя самой счастливой 💖</p>
+        </div>
+    `;
+
+    document.getElementById("music").play();
+    startHearts();
+});
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "-20px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
